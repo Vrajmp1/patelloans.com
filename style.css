@@ -151,6 +151,51 @@ h1, h2, h3 { font-family: 'Fraunces', Georgia, serif; line-height: 1.15; letter-
 .chips { display: flex; flex-wrap: wrap; justify-content: center; gap: .6rem; margin-top: 2.5rem; }
 .chips span { padding: .45rem 1rem; border-radius: 999px; background: #fff; border: 1px solid var(--line); font-size: .88rem; font-weight: 500; color: var(--navy); }
 
+/* ---------- Commercial ---------- */
+.commercial {
+  color: #fff;
+  background:
+    radial-gradient(800px 400px at 0% 0%, rgba(43,178,76,.18), transparent 60%),
+    radial-gradient(700px 400px at 100% 100%, rgba(31,79,163,.5), transparent 60%),
+    var(--navy-900);
+}
+.commercial-head { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; align-items: end; margin-bottom: 3.5rem; }
+.commercial-head h2 { font-size: clamp(2rem, 3.6vw, 2.8rem); font-weight: 600; }
+.commercial-head p { color: rgba(255,255,255,.75); font-size: 1.08rem; }
+.commercial .eyebrow { color: #7ee29a; }
+
+.programs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.25rem; }
+.program {
+  background: rgba(255,255,255,.04); border: 1px solid rgba(255,255,255,.1); border-radius: var(--radius);
+  padding: 1.8rem 1.6rem; position: relative; overflow: hidden;
+  transition: background .3s ease, border-color .3s ease, transform .3s ease;
+}
+.program::before {
+  content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 3px;
+  background: linear-gradient(var(--green), var(--blue)); opacity: 0; transition: opacity .3s;
+}
+.program:hover { background: rgba(255,255,255,.08); border-color: rgba(126,226,154,.35); transform: translateY(-4px); }
+.program:hover::before { opacity: 1; }
+.program h3 { font-size: 1.25rem; margin-bottom: .5rem; }
+.program p { color: rgba(255,255,255,.7); font-size: .95rem; }
+.grid-4 .reveal:nth-child(2), .programs .reveal:nth-child(3n+2) { transition-delay: .08s; }
+.programs .reveal:nth-child(3n) { transition-delay: .16s; }
+
+.property-types {
+  margin-top: 3rem; padding: 2.5rem; border-radius: 24px;
+  background: linear-gradient(135deg, rgba(255,255,255,.08), rgba(255,255,255,.02));
+  border: 1px solid rgba(255,255,255,.12); text-align: center;
+}
+.property-types h3 { font-size: 1.5rem; margin-bottom: 1.5rem; }
+.property-types ul { list-style: none; display: grid; grid-template-columns: repeat(4, 1fr); gap: .75rem; margin-bottom: 2rem; text-align: left; }
+.property-types li {
+  display: flex; align-items: center; gap: .7rem; padding: .8rem 1rem; border-radius: 12px;
+  background: rgba(10,28,63,.6); border: 1px solid rgba(255,255,255,.08); font-weight: 500; font-size: .95rem;
+  transition: border-color .2s, transform .2s; min-width: 0;
+}
+.property-types li:hover { border-color: rgba(126,226,154,.5); transform: translateY(-2px); }
+.property-types li span { font-size: 1.2rem; }
+
 /* ---------- Calculator ---------- */
 .calc {
   display: grid; grid-template-columns: 1.2fr 1fr; border-radius: 24px; overflow: hidden;
@@ -238,8 +283,11 @@ input[type=range]::-moz-range-thumb { width: 16px; height: 16px; border-radius: 
   .hero-grid { grid-template-columns: 1fr; gap: 3rem; }
   .hero-card { justify-self: start; }
   .calc { grid-template-columns: 1fr; }
+  .commercial-head { grid-template-columns: 1fr; gap: 1rem; }
+  .programs { grid-template-columns: repeat(2, 1fr); }
+  .property-types ul { grid-template-columns: repeat(2, 1fr); }
 }
-@media (max-width: 760px) {
+@media (max-width: 980px) {
   .nav-toggle { display: block; }
   .nav-links {
     position: absolute; top: 76px; left: 4%; right: 4%; flex-direction: column; gap: 1.2rem;
@@ -250,12 +298,23 @@ input[type=range]::-moz-range-thumb { width: 16px; height: 16px; border-radius: 
   .nav.open .nav-toggle span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
   .nav.open .nav-toggle span:nth-child(2) { opacity: 0; }
   .nav.open .nav-toggle span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+}
+@media (max-width: 760px) {
   .hero { padding: 120px 0 90px; }
   .hero-stats { gap: 1.5rem; }
   .section { padding: 70px 0; }
   .grid-4 { grid-template-columns: 1fr; }
+  .programs { grid-template-columns: 1fr; }
+  .property-types { padding: 1.75rem 1.25rem; }
+  .property-types ul { grid-template-columns: 1fr 1fr; gap: .5rem; }
+  .property-types li { padding: .7rem .75rem; font-size: .85rem; }
   .calc-form, .calc-result { padding: 2rem 1.5rem; }
   .segmented button { font-size: .8rem; }
   .cta-inner { padding: 2.25rem 1.5rem; }
   .footer-inner { flex-direction: column; text-align: center; }
+}
+@media (max-width: 420px) {
+  .property-types ul { grid-template-columns: 1fr; }
+  .brand { font-size: 1rem; }
+  .hero-stats { gap: 1rem; }
 }
