@@ -313,6 +313,8 @@ input[type=range]::-moz-range-thumb { width: 16px; height: 16px; border-radius: 
   .nav.open .nav-toggle span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
 }
 @media (max-width: 760px) {
+  .brand small { display: none; }
+  .brand-text { font-size: 1.05rem; }
   .hero { padding: 120px 0 90px; }
   .hero-stats { gap: 1.5rem; }
   .section { padding: 70px 0; }
@@ -331,6 +333,5 @@ input[type=range]::-moz-range-thumb { width: 16px; height: 16px; border-radius: 
 @media (max-width: 420px) {
   .property-types ul { grid-template-columns: 1fr; }
   .brand { font-size: 1rem; }
-  .brand small { display: none; }
   .hero-stats { gap: 1rem; }
 }
