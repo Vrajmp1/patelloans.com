@@ -75,7 +75,11 @@
       }),
     { threshold: 0.12 }
   );
-  document.querySelectorAll('.reveal').forEach((el) => io.observe(el));
+  document.querySelectorAll('.reveal').forEach((el) => {
+    // Anything already on screen at load shows right away; the rest animates in on scroll.
+    if (el.getBoundingClientRect().top < window.innerHeight) el.classList.add('visible');
+    else io.observe(el);
+  });
 
   $('#year').textContent = new Date().getFullYear();
 })();
